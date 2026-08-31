@@ -1,0 +1,192 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GS Solver | Gauss-Seidel Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div>
+                <div class="logo">
+                    GS<span>•</span>SOLVER
+                </div>
+
+                <h1>Gauss-Seidel Calculator</h1>
+
+                <p>
+                    Iterative solution for systems of linear equations
+                </p>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                SYSTEM READY
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CARD -->
+        <main class="card">
+
+            <!-- MATRIX SIZE -->
+            <section>
+
+                <div class="section-title">
+                    <span>01</span>
+                    SYSTEM OF EQUATIONS
+                </div>
+
+                <div class="size-control">
+
+                    <label>
+                        Number of Variables
+                    </label>
+
+                    <select id="size">
+
+                        <option value="2">2 × 2</option>
+                        <option value="3" selected>3 × 3</option>
+                        <option value="4">4 × 4</option>
+                        <option value="5">5 × 5</option>
+
+                    </select>
+
+                    <button onclick="createMatrix()">
+                        CREATE MATRIX
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- MATRIX -->
+            <section>
+
+                <div class="section-title">
+                    <span>02</span>
+                    MATRIX A + MATRIX B
+                </div>
+
+                <div id="matrixArea"></div>
+
+            </section>
+
+
+            <!-- INITIAL GUESS -->
+            <section>
+
+                <div class="section-title">
+                    <span>03</span>
+                    INITIAL GUESS
+                </div>
+
+                <div id="guessArea"></div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section>
+
+                <div class="section-title">
+                    <span>04</span>
+                    SOLVER SETTINGS
+                </div>
+
+                <div class="settings">
+
+                    <div class="input-group">
+
+                        <label>
+                            Tolerance
+                        </label>
+
+                        <input
+                            type="number"
+                            id="tolerance"
+                            value="0.0001"
+                            min="0.00000001"
+                            step="0.0001"
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ERROR MESSAGE -->
+            <div
+                id="errorBox"
+                class="error-box hidden">
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="buttons">
+
+                <button
+                    class="calculate"
+                    onclick="solveGaussSeidel()">
+
+                    CALCULATE SOLUTION
+                    <span>→</span>
+
+                </button>
+
+
+                <button
+                    class="reset"
+                    onclick="clearAll()">
+
+                    RESET
+
+                </button>
+
+            </div>
+
+
+            <!-- RESULT -->
+            <section id="resultSection" class="hidden">
+
+                <div class="section-title">
+                    <span>05</span>
+                    SOLUTION
+                </div>
+
+                <div id="result"></div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+            GS SOLVER • Gauss-Seidel Iterative Method
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+```
